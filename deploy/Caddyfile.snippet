@@ -1,0 +1,9 @@
+# Add these blocks inside the existing 119.29.131.73 site block,
+# before the final fallback "handle" directive.
+redir /bili /bili/ permanent
+handle_path /bili/* {
+    basic_auth {
+        bili <BCRYPT_PASSWORD_HASH>
+    }
+    reverse_proxy 127.0.0.1:8091
+}

@@ -55,6 +55,21 @@
 .\.venv\Scripts\python.exe -m bilidownloader.cli "BV1xxxxxxxxx"
 ```
 
+## Web 版
+
+项目同时包含可部署到 Linux 服务器的 Web 界面，适合在云服务器上通过浏览器使用：
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements-web.txt
+BILIDL_DATA_DIR=/opt/bilidl/data BILIDL_PORT=8091 \
+  .venv/bin/python -m webapp.server
+```
+
+默认只监听 `127.0.0.1:8091`，建议通过 Caddy/Nginx 反向代理并开启访问认证。任务文件默认保留 6 小时，服务端一次只执行一个下载任务，避免小内存服务器被并发拖垮。
+
+`deploy/` 目录提供了 systemd 服务和 Caddy 子路径代理示例。
+
 ## 常见问题
 
 **提示 403 或 412**

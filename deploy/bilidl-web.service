@@ -1,0 +1,23 @@
+[Unit]
+Description=Bili Downloader Web
+After=network.target
+
+[Service]
+Type=simple
+User=bilidl
+Group=bilidl
+WorkingDirectory=/opt/bilidl/app
+Environment=PYTHONUNBUFFERED=1
+Environment=BILIDL_HOST=127.0.0.1
+Environment=BILIDL_PORT=8091
+Environment=BILIDL_DATA_DIR=/opt/bilidl/data
+Environment=BILIDL_COOKIE_FILE=/opt/bilidl/data/cookies.txt
+ExecStart=/opt/bilidl/venv/bin/python -m webapp.server
+Restart=on-failure
+RestartSec=3
+UMask=0027
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171827">
+  <title>哔哩下载器 // BILIDL</title>
+  <link rel="icon" href="static/icon.ico">
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="hero">
+      <div class="brand">
+        <img class="pixel-logo" src="static/icon.ico" alt="">
+        <div>
+          <p class="eyebrow">BILIBILI VIDEO TOOL // WEB 02</p>
+          <h1>哔哩下载器</h1>
+          <p class="tagline">PASTE &gt;&gt; DOWNLOAD &gt;&gt; PLAY</p>
+        </div>
+      </div>
+      <div class="hero-badges">
+        <span class="badge badge-yellow">MP4 READY</span>
+        <span class="mini">H.264 + AAC / CVM ONLINE</span>
+      </div>
+    </header>
+    <div class="stripe" aria-hidden="true"></div>
+
+    <main>
+      <form id="download-form" novalidate>
+        <section class="card shadow-pink">
+          <div class="section-title">
+            <span class="step">01</span>
+            <h2>视频链接</h2>
+            <span class="caption">// VIDEO LINK</span>
+          </div>
+          <div class="input-row">
+            <label class="sr-only" for="url">B 站视频链接</label>
+            <input id="url" name="url" type="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://www.bilibili.com/video/BV...">
+            <button id="paste-button" class="button button-cyan" type="button">粘贴</button>
+          </div>
+          <p class="hint">支持 bilibili.com、b23.tv 短链、分享文案，也可以直接输入 BV 号。</p>
+        </section>
+
+        <section class="card shadow-cyan">
+          <div class="section-title">
+            <span class="step">02</span>
+            <h2>下载设置</h2>
+            <span class="caption">// FORMAT</span>
+          </div>
+          <div class="setting-row">
+            <div class="field">
+              <label for="quality">输出画质 / FORMAT</label>
+              <select id="quality"></select>
+            </div>
+            <div class="format-note">
+              <span class="pixel-check">OK</span>
+              <p>优先下载 H.264 视频与 AAC 音频，自动合并为本地可直接播放的 MP4。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card shadow-yellow status-card">
+          <div class="status-head">
+            <div>
+              <div class="section-title">
+                <span class="step">03</span>
+                <h2>下载状态</h2>
+                <span class="caption">// TRANSFER STATUS</span>
+              </div>
+              <p id="status-text" class="status-text">准备就绪</p>
+            </div>
+            <strong id="percent" class="percent">0%</strong>
+          </div>
+
+          <div id="progress" class="progress" role="progressbar" aria-valuemin="0"
+               aria-valuemax="100" aria-valuenow="0"></div>
+
+          <div class="terminal">
+            <div class="terminal-head">
+              <span>LOG &gt;&gt;</span>
+              <span>PRIVATE / AUTO CLEAN</span>
+            </div>
+            <pre id="detail">> 等待视频链接...</pre>
+            <a id="file-link" class="button button-yellow file-link" href="#" download hidden>保存到本地</a>
+          </div>
+
+          <div class="actions">
+            <span class="retention">文件保留 6 小时</span>
+            <button id="download-button" class="button button-pink" type="submit">开始下载 &gt;</button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <footer>
+      [ ! ] 请仅下载你有权保存的内容，并遵守哔哩哔哩平台规则与著作权法律。
+    </footer>
+  </div>
+  <script src="static/app.js"></script>
+</body>
+</html>
